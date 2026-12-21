@@ -1,0 +1,42 @@
+{
+  "name": "ait-pi",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AIT agent on the pi runtime — the pi LlmAdapter plus the pi extension (/ait-web start, pi --ait-web) on top of the shared ait-agent service (AAP v1).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AIT-Squad/ait-pi.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": ["pi-package"],
+  "pi": {
+    "extensions": ["./pi/index.ts"]
+  },
+  "bin": {
+    "ait-pi": "bin/ait-pi.mjs"
+  },
+  "files": [
+    "bin",
+    "pi",
+    "src",
+    "STARTUP.md"
+  ],
+  "scripts": {
+    "start": "node bin/ait-pi.mjs",
+    "setup": "npm --prefix ../ait-core install --no-audit --no-fund && npm --prefix ../ait-core run build && npm --prefix ../ait-agent install --no-audit --no-fund && npm --prefix ../ait-web run install:all && npm --prefix ../ait-web run build",
+    "test": "node --experimental-strip-types --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "ait-agent": "file:../ait-agent"
+  },
+  "optionalDependencies": {
+    "@earendil-works/pi-coding-agent": "1.1.0"
+  },
+  "engines": {
+    "node": ">=22.19"
+  }
+}

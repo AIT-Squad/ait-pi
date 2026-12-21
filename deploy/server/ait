@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# ait — AIT 命令入口（由 ait-pi 的 install.sh 生成）
+# 用法：ait web [项目目录|start|stop|restart|status|url|logs|version|build|upgrade]   启动或管理控制台
+#       ait <其他子命令>                                                            ait-core 的 ait CLI，如 ait init --name demo
+AIT_ROOT="@AIT_HOME@"
+case "${1:-}" in
+  web)
+    shift
+    case "${1:-}" in
+      start|stop|restart|status|url|logs|version|build|upgrade) exec "$AIT_ROOT/ait.sh" "$@" ;;
+      *) exec "$AIT_ROOT/ait.sh" start "$@" ;;
+    esac ;;
+  help|--help|-h)
+    sed -n '2,4p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  *) exec "${AIT_NODE:-node}" "$AIT_ROOT/ait-core/dist/src/bin.js" "$@" ;;
+esac
